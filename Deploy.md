@@ -46,9 +46,16 @@ Cadastrados em **Settings → Secrets and variables → Actions** do repositóri
 | `JWT_SECRET` | Secret | Chave que assina os tokens de sessão |
 | `SONAR_TOKEN` | Secret | Envio da análise para o SonarCloud |
 | `NEW_RELIC_LICENSE_KEY` | Secret | Envio de métricas para o New Relic |
+| `SMTP_PASS` | Secret | Senha do servidor de e-mail (opcional) |
 | `API_DOMAIN` | Variável | Domínio público usado pelo Caddy |
 | `APP_URL` | Variável | Endereço do site, usado nos links de convite |
 | `DEPLOY_ENABLED` | Variável | Liga ou desliga o job de deploy |
+| `SMTP_HOST` | Variável | Servidor SMTP que envia os e-mails (opcional) |
+| `SMTP_PORT` | Variável | Porta do SMTP, padrão `587` |
+| `SMTP_USER` | Variável | Usuário do SMTP |
+| `MAIL_FROM` | Variável | Remetente, ex.: `OnboardHub <nao-responda@exemplo.com>` |
+
+Sem `SMTP_HOST`, a API não envia e-mails: o conteúdo é escrito no log do contêiner, o que serve para desenvolvimento.
 
 ## Recriar o ambiente do zero
 
