@@ -15,7 +15,8 @@ Legenda: ✅ implementada · 🟡 parcial · ⏳ planejada
 | H09 | Como colaborador, quero avançar pelos passos e marcar o que concluí. | O passo concluído fica registrado e o percentual da trilha é atualizado. | ✅ |
 | H10 | Como colaborador, quero retomar de onde parei para não repetir conteúdo. | Ao reabrir a trilha, o sistema posiciona no primeiro passo não concluído. | ✅ |
 | H11 | Como gestor, quero ver quem concluiu cada trilha para saber onde intervir. | O painel lista os usuários com o percentual concluído e a data da última atividade. | ✅ |
-| H12 | Como usuário, quero trocar minha senha para manter minha conta segura. | A senha é alterada após confirmação e a sessão antiga deixa de valer. | ⏳ |
+| H12 | Como usuário, quero trocar minha senha para manter minha conta segura. | A senha é alterada após confirmação e a sessão antiga deixa de valer. | ✅ |
+| H13 | Como usuário, quero recuperar o acesso quando esquecer a senha. | Recebo por e-mail um link de uso único, válido por 1 hora, crio uma senha nova e as sessões antigas deixam de valer. | ✅ |
 
 ## Rastreabilidade
 
@@ -29,3 +30,5 @@ Legenda: ✅ implementada · 🟡 parcial · ⏳ planejada
 | H06, H07 | RF10, RF11 | `backend/src/modules/trails/trail.service.ts`, `frontend/src/pages/trails/TrailEditorPage.tsx` |
 | H08–H10 | RF12–RF15 | `backend/src/modules/learning`, `frontend/src/pages/learning` |
 | H11 | RF16, RF17 | `backend/src/modules/reports`, `frontend/src/pages/dashboard` |
+| H12 | RF18 | `backend/src/modules/auth`, `frontend/src/pages/ProfilePage.tsx` |
+| H13 | RF02 | `backend/src/modules/auth/password-reset.service.ts`, `backend/src/modules/mail`, `frontend/src/pages/ResetPasswordPage.tsx` |
