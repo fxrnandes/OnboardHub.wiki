@@ -19,7 +19,7 @@ Priorização pelo método MoSCoW.
 | ID | Requisito | Prioridade | Situação |
 |---|---|---|---|
 | RF01 | Cadastrar empresa e criar a conta do usuário master | Deve ter | ✅ |
-| RF02 | Autenticar usuários por e-mail e senha, com recuperação de senha | Deve ter | 🟡 Login pronto; recuperação de senha planejada |
+| RF02 | Autenticar usuários por e-mail e senha, com recuperação de senha | Deve ter | ✅ Link por e-mail válido por 1 hora e de uso único |
 | RF03 | Controlar o acesso por papel (master, gestor, colaborador) | Deve ter | ✅ Validado na API e na interface |
 | RF04 | Convidar usuários por link ou e-mail | Deve ter | ✅ Link de convite com e-mail opcional, papel, cargo e validade |
 | RF05 | Cadastrar cargos dentro da empresa | Deve ter | ✅ |
@@ -35,7 +35,7 @@ Priorização pelo método MoSCoW.
 | RF15 | Retomar a trilha a partir do último passo visto | Deveria ter | ✅ Abre no primeiro passo pendente |
 | RF16 | Exibir ao gestor um painel de progresso por pessoa e por trilha | Deve ter | ✅ Indicadores, filtros e alerta de quem está parado |
 | RF17 | Exportar o relatório de conclusão em CSV | Poderia ter | ✅ |
-| RF18 | Editar o próprio perfil e trocar a senha | Deveria ter | ⏳ |
+| RF18 | Editar o próprio perfil e trocar a senha | Deveria ter | ✅ Ao trocar a senha, as outras sessões são encerradas |
 | RF19 | Emitir certificado de conclusão da trilha | Não terá agora | ➖ |
 | RF20 | Comentar ou tirar dúvidas dentro de um passo | Não terá agora | ➖ |
 
