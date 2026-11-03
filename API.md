@@ -4,7 +4,7 @@ API REST em JSON. Em produção fica em `https://onboardhub-api.northcentralus.c
 
 ## Autenticação
 
-Rotas protegidas exigem o cabeçalho `Authorization: Bearer <token>`. O token JWT é devolvido no cadastro, no login e no aceite de convite, e vale por 1 dia. A cada requisição o usuário é recarregado do banco, então mudanças de papel ou remoção valem na hora.
+Rotas protegidas exigem o cabeçalho `Authorization: Bearer <token>`. O token JWT é devolvido no cadastro, no login e no aceite de convite, e vale por 1 dia. A cada requisição o usuário é recarregado do banco, então mudanças de papel ou remoção valem na hora. Cada token carrega a versão de sessão do usuário; trocar a senha incrementa essa versão e invalida todos os tokens anteriores.
 
 ## Erros
 
@@ -35,6 +35,11 @@ Papéis: **M** = master · **G** = gestor · **C** = colaborador · — = públi
 | POST | `/auth/signup` | — | Cadastra empresa e usuário master |
 | POST | `/auth/login` | — | Login por e-mail e senha |
 | GET | `/auth/me` | M G C | Usuário e empresa da sessão |
+| PATCH | `/auth/me` | M G C | Altera o próprio nome |
+| PUT | `/auth/password` | M G C | Troca a senha (exige a atual), encerra as outras sessões e devolve um token novo |
+| POST | `/auth/password-resets` | — | Envia por e-mail o link para criar uma nova senha. Responde `202` mesmo se o e-mail não tiver conta, para não revelar quem está cadastrado |
+| GET | `/auth/password-resets/:token` | — | Mostra para qual e-mail é o link (`404` inexistente, `410` usado ou vencido) |
+| POST | `/auth/password-resets/:token` | — | Define a nova senha, encerra as sessões antigas e devolve um token novo |
 
 ### Equipe
 
