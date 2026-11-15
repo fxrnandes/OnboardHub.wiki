@@ -68,7 +68,7 @@ flowchart LR
 
     subgraph modules["Módulos"]
         auth["auth<br/><i>cadastro, login, sessão</i>"]
-        invites["invites<br/><i>convites por link</i>"]
+        invites["invites<br/><i>convites por e-mail ou link</i>"]
         team["job-roles + members<br/><i>cargos e pessoas</i>"]
         trails["trails<br/><i>trilhas, módulos, passos,<br/>publicação, cargos</i>"]
         learning["learning<br/><i>minhas trilhas e progresso</i>"]
@@ -191,3 +191,8 @@ As migrações SQL ficam em `backend/db/migrations` e são aplicadas automaticam
 | **Mesmo domínio para site e API (Caddy com `/api`)** | Evita CORS, um só certificado HTTPS e uma só porta aberta. |
 | **VM + Docker Compose em vez de PaaS** | O Playbook pede domínio técnico sobre o ambiente; a VM da Azure for Students não tem custo dentro do crédito. |
 | **Ordem dos passos por botões, não por arrastar** | Acessível por teclado e simples de testar; arrastar pode vir depois. |
+| **Mídia no Azure Blob Storage, fora do banco** | O banco guarda só os metadados (módulo `media`); o contêiner é privado e a API entrega links temporários de leitura. Em desenvolvimento, os arquivos vão para o disco pela mesma interface. |
+| **Limite de tentativas em memória, na própria API** | Sem serviço extra para uma única instância. Os contadores zeram a cada deploy; com mais instâncias, iriam para um armazenamento compartilhado. |
+| **Token de sessão no `localStorage`** | Simples para uma SPA no mesmo domínio da API. O risco de XSS é reduzido pela Content-Security-Policy restrita e pela validade de 1 dia. |
+| **Cargo obrigatório para colaborador** | A trilha chega à pessoa pelo cargo; sem cargo ela não veria nada. A API recusa convite, mudança de papel ou exclusão de cargo que deixaria um colaborador sem cargo. |
+| **Editar trilha publicada vale na hora** | Evita manter duas versões da mesma trilha; o editor avisa quantas pessoas já recebem a trilha. |
