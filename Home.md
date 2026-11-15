@@ -11,6 +11,7 @@ Plataforma SaaS para pequenas e médias empresas estruturarem o onboarding de qu
 | **API (health check)** | https://onboardhub-api.northcentralus.cloudapp.azure.com/api/health |
 | **Análise estática** | [SonarCloud — OnboardHub](https://sonarcloud.io/summary/overall?id=fxrnandes_OnboardHub) |
 | **Repositório** | https://github.com/fxrnandes/OnboardHub |
+| **Versões** | https://github.com/fxrnandes/OnboardHub/releases |
 
 ## O problema
 
@@ -24,7 +25,7 @@ Em empresas pequenas, o onboarding depende de reuniões repetidas e de quem já 
 
 ## Fluxos de negócio
 
-1. **Estruturar a empresa:** cadastrar a empresa → criar cargos → convidar pessoas por link (com papel e cargo) → a pessoa aceita e cria a própria senha.
+1. **Estruturar a empresa:** cadastrar a empresa → criar cargos → convidar pessoas por e-mail ou link (com papel e cargo) → a pessoa aceita e cria a própria senha.
 2. **Montar e publicar o onboarding:** criar a trilha → organizar módulos e passos → atribuir cargos → publicar.
 3. **Fazer o onboarding:** o colaborador abre "Minhas trilhas" → percorre os passos → conclui → o progresso é salvo e retomado.
 4. **Acompanhar:** o gestor abre o painel → filtra por trilha, situação ou pessoa → exporta o CSV.
