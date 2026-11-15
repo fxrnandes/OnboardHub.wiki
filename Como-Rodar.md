@@ -32,6 +32,8 @@ npm run dev               # API em http://localhost:3333
 | `DATABASE_URL` | Conexão com o PostgreSQL |
 | `JWT_SECRET` | Chave que assina os tokens de sessão |
 | `APP_URL` | Endereço do frontend, usado nos links de convite |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | Envio de e-mails (opcional). Sem `SMTP_HOST`, o e-mail aparece no terminal da API |
+| `AZURE_STORAGE_CONNECTION_STRING`, `AZURE_STORAGE_CONTAINER` | Armazenamento de mídia (opcional). Sem eles, os arquivos ficam na pasta `MEDIA_DIR` (`./uploads`) |
 
 ## 3. Frontend
 
