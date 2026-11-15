@@ -1,6 +1,6 @@
 # Deploy e infraestrutura
 
-O deploy é **100% automático**: todo push na branch `main` passa pelos testes e, se tudo passar, a nova versão sobe para produção. Não existe deploy manual.
+O deploy é **100% automático**: todo push na branch `main` passa pelos testes e pela análise do SonarCloud e, se tudo passar, a nova versão sobe para produção. Não existe deploy manual.
 
 ## Infraestrutura
 
@@ -11,7 +11,8 @@ O deploy é **100% automático**: todo push na branch `main` passa pelos testes 
 | Endereço | `onboardhub-api.northcentralus.cloudapp.azure.com` (rótulo DNS do IP público) |
 | Portas abertas | 22 (SSH, usado só pelo pipeline), 80 e 443 |
 | Contêineres | `web` (Caddy + React), `api` (Node.js), `db` (PostgreSQL 16 com volume) — arquivo `deploy/docker-compose.prod.yml` |
-| HTTPS | Certificado automático do Caddy (Let's Encrypt) — arquivo `deploy/Caddyfile` |
+| HTTPS | Certificado automático do Caddy (Let's Encrypt) e cabeçalhos de segurança (HSTS, CSP, `X-Frame-Options`, `nosniff`, `Referrer-Policy`) — arquivo `deploy/Caddyfile` |
+| Mídia | Azure Blob Storage, contêiner privado; a API gera links temporários de leitura |
 | Preparação da VM | `deploy/cloud-init.yml` instala o Docker e cria a pasta `/opt/onboardhub` |
 
 ## Pipeline (GitHub Actions)
@@ -24,8 +25,7 @@ flowchart LR
     push --> front["Frontend<br/>tipos · testes · cobertura ≥ 25% · build"]
     back --> sonar["SonarCloud<br/>análise estática + cobertura"]
     front --> sonar
-    back --> deploy["Deploy na Azure"]
-    front --> deploy
+    sonar --> deploy["Deploy na Azure"]
     deploy --> build["Monta as imagens<br/>onboardhub-api e onboardhub-web<br/>e publica no GHCR"]
     build --> vm["Copia o compose para a VM<br/>docker compose pull + up"]
     vm --> check["Confere /api/health<br/>e a página inicial"]
@@ -47,6 +47,8 @@ Cadastrados em **Settings → Secrets and variables → Actions** do repositóri
 | `SONAR_TOKEN` | Secret | Envio da análise para o SonarCloud |
 | `NEW_RELIC_LICENSE_KEY` | Secret | Envio de métricas para o New Relic |
 | `SMTP_PASS` | Secret | Senha do servidor de e-mail (opcional) |
+| `AZURE_STORAGE_CONNECTION_STRING` | Secret | Acesso ao Azure Blob Storage, onde ficam imagens e vídeos enviados |
+| `AZURE_STORAGE_CONTAINER` | Variável | Nome do contêiner de mídia, padrão `media` |
 | `API_DOMAIN` | Variável | Domínio público usado pelo Caddy |
 | `APP_URL` | Variável | Endereço do site, usado nos links de convite |
 | `DEPLOY_ENABLED` | Variável | Liga ou desliga o job de deploy |
@@ -56,6 +58,20 @@ Cadastrados em **Settings → Secrets and variables → Actions** do repositóri
 | `MAIL_FROM` | Variável | Remetente, ex.: `OnboardHub <nao-responda@exemplo.com>` |
 
 Sem `SMTP_HOST`, a API não envia e-mails: o conteúdo é escrito no log do contêiner, o que serve para desenvolvimento.
+
+Sem `AZURE_STORAGE_CONNECTION_STRING`, os arquivos enviados ficam em um volume do contêiner da API.
+
+## Atualização sem derrubar requisições
+
+Ao receber o sinal de parada do Docker, a API para de aceitar conexões novas, termina as requisições em andamento (até 8 segundos) e só então fecha o banco. As migrações rodam antes de a versão nova começar a atender.
+
+## Disponibilidade
+
+| O que confere | Como | Frequência |
+|---|---|---|
+| `/api/health` (API e banco) | Monitor sintético do New Relic, a partir de 3 locais (Washington, Columbus e Londres), com alerta por e-mail quando mais da metade das checagens falha | a cada 5 minutos |
+| `/api/health` e página inicial | Workflow `Disponibilidade` do GitHub Actions (`.github/workflows/uptime.yml`), como reserva | agendado para 15 minutos; na prática o GitHub executa a cada poucas horas |
+| Depois de cada deploy | O próprio pipeline espera a API e o site responderem | a cada deploy |
 
 ## Recriar o ambiente do zero
 
